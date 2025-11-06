@@ -12,6 +12,13 @@ func main() {
 	router := gin.Default()
 	router.GET("/director", handlers.ListDirectors(db))
 	router.POST("/director", handlers.CreateDirector(db))
+	router.PUT("/director/:id", handlers.UpdateDirector(db))
+	router.DELETE("/director/:id", handlers.DeleteDirector(db))
+
 	router.POST("/movie", handlers.CreateMovie(db))
+	router.GET("/movie", handlers.ListMovie(db))
+	router.PUT("/movie/:id", handlers.UpdateMovie(db))
+	router.DELETE("/movie/:id", handlers.DeleteMovie(db))
+
 	router.Run()
 }
